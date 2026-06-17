@@ -1,0 +1,53 @@
+@model IEnumerable<PKCatalog.Models.PKClass>
+
+<h1>Class Registration</h1>
+
+<p>
+    <a asp-action="AddEdit" class="btn btn-primary">
+        Add New Class
+    </a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-light">
+        <tr>
+            <th>Class Name</th>
+            <th>Class Number</th>
+            <th>Department</th>
+            <th>Credit Hour</th>
+            <th>Capacity</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Number</td>
+                <td>@item.Department</td>
+                <td>@item.Credit</td>
+                <td>@item.Capacity</td>
+                <td>
+                    <a asp-action="AddEdit"
+                       asp-route-id="@item.CourseId"
+                       class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
+
+                    <a asp-action="Delete"
+                       asp-route-id="@item.CourseId"
+                       class="btn btn-danger btn-sm">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+
+
+
+
